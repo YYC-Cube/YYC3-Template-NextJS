@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mimosa-hook-status/v1",
+  "recordedAt": "2026-11-27T11:37:30.247Z",
+  "sessionId": "sess_46b71eb5-d15e-47d1-900b-de1fe486eb13",
+  "event": "PostToolUse",
+  "toolName": "Write",
+  "file": "commitlint.config.mjs",
+  "outcome": "clear",
+  "coverage": "complete",
+  "findingCount": 0,
+  "durationMs": 4,
+  "hostState": "hook_complete",
+  "reportHint": ".mimosa/reports/"
+}

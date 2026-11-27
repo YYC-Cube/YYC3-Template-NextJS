@@ -1,0 +1,26 @@
+# ============================================================
+# YYC³ Configuration（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来
+# ============================================================
+# 本地全栈开发栈：PostgreSQL 16 + Redis 7（模版标准配套）
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: yyc3
+      POSTGRES_PASSWORD: yyc3-dev
+      POSTGRES_DB: yyc3_app
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+volumes:
+  pgdata:
+  redisdata:

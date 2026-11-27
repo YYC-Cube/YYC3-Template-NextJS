@@ -1,0 +1,29 @@
+name: CI
+
+# ============================================================
+# YYC³（YanYuCloudCube™ · 注册商标）· ci-node 五段管线模版版
+# pnpm install → lint → type-check → test → build
+# org 级 reusable workflow 上线后切换 workflow_call 一行调用
+# ============================================================
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: [self-hosted, yyc3-22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.17.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm type-check
+      - run: pnpm test
+      - run: pnpm build

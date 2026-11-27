@@ -1,0 +1,9 @@
+# YYC3-Template-NextJS
+node_modules/
+.next/
+dist/
+coverage/
+.env.local
+.env*.local
+*.tsbuildinfo
+.DS_Store
